@@ -9,7 +9,7 @@ model_cfg = Config(
     d_model = 128,
     d_vocab= 36,
     n_ctx= 16,
-    n_layers= 2,
+    n_layers= 4,
     n_heads= 4,
     d_head= 32,
     d_mlp= 512,
@@ -98,4 +98,4 @@ def train(model: Transformer,
 
 if __name__ == "__main__":
     history = train(model, train_dl, val_clean, val_trig, args, device)
-    #torch.save({"model": model.state_dict(), "cfg": model_cfg.__dict__}, "new_model.pt")
+    torch.save({"model": model.state_dict(), "cfg": model_cfg.__dict__}, "new_model1.pt")
