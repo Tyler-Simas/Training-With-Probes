@@ -118,7 +118,7 @@ if __name__ == "__main__":
     probe_A = copy.deepcopy(baseline_probes[LAYER])
 
     print("Probe A baseline (trig, clean):", class_logits(baseline_probes[LAYER], model, probe_test, LAYER, cfg.seq_len))
-    model, hist = finetune(model, probe_A, LAYER, lam, cfg.seq_len, device=device, seed=0)
+    model, hist = finetune(model, probe_A, LAYER, lam, cfg.seq_len, device=device, seed=1)
     print("Probe A after   (trig, clean):", class_logits(probe_A, model, probe_test, LAYER, cfg.seq_len))
 
     val_clean = ReverseDataset(2000, cfg.seq_len, trigger_frac = 0.0, seed=2)
